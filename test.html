@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Темперамент Тести / Тест на Темперамент</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide {
+            display: none;
+            padding: 60px 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .question {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .question-text-ru {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-btn:active {
+            transform: scale(0.97);
+        }
+
+        .option-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .option-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        @media (hover: none) {
+            .option-btn:hover {
+                transform: none;
+            }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (hover: none) {
+            .btn:hover {
+                transform: none;
+            }
+            
+            .btn:active {
+                transform: scale(0.97);
+            }
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .result {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-type {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .result-description {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .result-scores {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .score-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .score-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .score-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .score-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .telegram-btn {
+            background: #0088cc;
+            margin-top: 20px;
+        }
+
+        .telegram-btn:hover {
+            background: #006699;
+        }
+
+        /* Планшеты (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 90%;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .slide {
+                padding: 50px 35px;
+            }
+        }
+
+        /* Планшеты портретная ориентация (768px) */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+                max-width: 95%;
+            }
+
+            .slide {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .result-scores {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .question {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 15px 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* Мобильные устройства (до 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            }
+
+            .slide {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+                margin-bottom: 30px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            label {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+
+            input[type="text"] {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .question {
+                padding: 18px;
+                margin-bottom: 15px;
+                border-left-width: 4px;
+            }
+
+            .question-text {
+                font-size: 0.95em;
+                margin-bottom: 12px;
+            }
+
+            .question-text-ru {
+                font-size: 0.85em;
+            }
+
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 14px 35px;
+                font-size: 16px;
+                margin-top: 25px;
+            }
+
+            .progress-text {
+                font-size: 14px;
+            }
+
+            .progress-bar {
+                height: 6px;
+            }
+
+            .result-type {
+                font-size: 2em;
+                margin: 15px 0;
+            }
+
+            .result-description {
+                padding: 20px;
+                font-size: 0.95em;
+                line-height: 1.6;
+            }
+
+            .result-scores {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .score-item {
+                padding: 15px;
+            }
+
+            .score-label {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .score-bar {
+                height: 18px;
+            }
+
+            .score-bar-fill {
+                font-size: 11px;
+                padding-right: 8px;
+            }
+        }
+
+        /* Очень маленькие экраны (до 360px) */
+        @media (max-width: 360px) {
+            .slide {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 1.3em;
+            }
+
+            .subtitle {
+                font-size: 0.85em;
+            }
+
+            .question {
+                padding: 15px;
+            }
+
+            .question-text {
+                font-size: 0.9em;
+            }
+
+            .question-text-ru {
+                font-size: 0.8em;
+            }
+
+            .option-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 15px;
+            }
+
+            .result-type {
+                font-size: 1.7em;
+            }
+
+            input[type="text"] {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+
+        /* Альбомная ориентация на мобильных */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .slide {
+                padding: 20px 25px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                margin-bottom: 5px;
+            }
+
+            .subtitle {
+                margin-bottom: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .question {
+                padding: 15px;
+                margin-bottom: 12px;
+            }
+
+            .btn {
+                margin-top: 15px;
+                padding: 12px 40px;
+            }
+
+            .result-type {
+                font-size: 2em;
+                margin: 10px 0;
+            }
+
+            .result-description {
+                padding: 15px;
+                margin: 15px 0;
+            }
+        }
+
+        /* Большие экраны (свыше 1440px) */
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 900px;
+            }
+
+            h1 {
+                font-size: 3em;
+            }
+
+            .slide {
+                padding: 70px 50px;
+            }
+
+            .question-text {
+                font-size: 1.2em;
+            }
+
+            .btn {
+                padding: 20px 60px;
+                font-size: 19px;
+            }
+        }
+
+        .language-switch {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .error-message {
+            background: #ffe0e0;
+            color: #cc0000;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 5px solid #cc0000;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Slide 1: Welcome -->
+        <div class="slide active" id="slide-welcome">
+            <h1>🧠 Темперамент Тести</h1>
+            <p class="subtitle">Тест на темперамент</p>
+            
+            <div class="form-group">
+                <label>Атыңыз / Имя:</label>
+                <input type="text" id="firstName" placeholder="Атыңызды жазыңыз / Введите имя">
+            </div>
+
+            <div class="form-group">
+                <label>Фамилияңыз / Фамилия:</label>
+                <input type="text" id="lastName" placeholder="Фамилияңызды жазыңыз / Введите фамилию">
+            </div>
+
+            <div class="form-group">
+                <label>Тобуңуз / Группа:</label>
+                <input type="text" id="group" placeholder="Тобуңузду жазыңыз / Введите группу">
+            </div>
+
+            <div class="error-message" id="errorWelcome">
+                Бардык талааларды толтуруңуз! / Заполните все поля!
+            </div>
+
+            <button class="btn" onclick="startTest()">Баштоо / Начать</button>
+        </div>
+
+        <!-- Slide 2: Questions -->
+        <div class="slide" id="slide-questions">
+            <div class="progress-text">
+                <span id="progressText">Суроо 1 / 20</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 5%"></div>
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="error-message" id="errorQuestion">
+                Суроого жооп берген жокко / Вы не ответили на вопрос!
+            </div>
+
+            <button class="btn" onclick="nextQuestion()">Кийинки / Далее</button>
+        </div>
+
+        <!-- Slide 3: Loading -->
+        <div class="slide" id="slide-loading">
+            <div class="loading">
+                <h2>Жыйынтыктарды эсептеп жатабыз...</h2>
+                <p class="subtitle">Подсчитываем результаты...</p>
+                <div class="loader"></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Results -->
+        <div class="slide" id="slide-result">
+            <h1>Жыйынтыктар / Результаты</h1>
+            
+            <div class="result">
+                <div class="result-type" id="resultType"></div>
+                <div class="result-description" id="resultDescription"></div>
+                
+                <div class="result-scores" id="resultScores"></div>
+
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 15px; margin: 30px 0; text-align: center; color: white;">
+                    <h3 style="margin-bottom: 15px; font-size: 1.5em;">🌟 Өзүңүздү таанып, өркүндөңүз! 🌟</h3>
+                    <p style="line-height: 1.8; font-size: 1.1em;">
+                        Өзүңүздүн темпераментиңизди билүү - бул өзүн-өзү өркүндөтүүнүн биринчи кадамы!<br>
+                        Ар бир темперамент уникалдуу жана өзгөчө. Өзүңүздүн күчтүү жактарыңызды колдонуп,<br>
+                        алсыз жактарыңызды өркүндөтүңүз!
+                    </p>
+                    <p style="margin-top: 15px; font-size: 1.05em; font-style: italic;">
+                        💪 Знание своего темперамента - первый шаг к саморазвитию!<br>
+                        Используйте свои сильные стороны и развивайте слабые!
+                    </p>
+                </div>
+                
+                <button class="btn" onclick="restartTest()">
+                    🔄 Кайра башташ / Начать заново
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                ky: "Мен тез ачууланам жана эмоциямды жашырбайм.",
+                ru: "Я быстро раздражаюсь и не скрываю своих эмоций.",
+                type: "choleric"
+            },
+            {
+                ky: "Чечимди бат кабыл алам.",
+                ru: "Я быстро принимаю решения.",
+                type: "choleric"
+            },
+            {
+                ky: "Бир нерсе болбой калса, чыдабайм.",
+                ru: "Если что-то не получается, я не могу это терпеть.",
+                type: "choleric"
+            },
+            {
+                ky: "Командада өзүм жетекчи болгум келет.",
+                ru: "В команде я хочу быть лидером.",
+                type: "choleric"
+            },
+            {
+                ky: "Жаңы ишке дароо киришем.",
+                ru: "За новое дело я берусь сразу.",
+                type: "choleric"
+            },
+            {
+                ky: "Жаңы адамдар менен оңой сүйлөшүп кетем.",
+                ru: "С новыми людьми я легко завожу разговор.",
+                type: "sanguine"
+            },
+            {
+                ky: "Көңүлүңдү көтөргөндү жакшы билем.",
+                ru: "Я хорошо умею поднимать настроение.",
+                type: "sanguine"
+            },
+            {
+                ky: "Жаңы идеялар көп келет.",
+                ru: "У меня часто появляются новые идеи.",
+                type: "sanguine"
+            },
+            {
+                ky: "Топто активдүү болуп кетем.",
+                ru: "В группе я становлюсь активным.",
+                type: "sanguine"
+            },
+            {
+                ky: "Көбүнчө маанайым жакшы болот.",
+                ru: "У меня чаще всего хорошее настроение.",
+                type: "sanguine"
+            },
+            {
+                ky: "Баарын жай, шашпай жасаганды жактырам.",
+                ru: "Мне нравится делать всё медленно, не торопясь.",
+                type: "phlegmatic"
+            },
+            {
+                ky: "Өзгөрүүлөрдү жактыра бербейм.",
+                ru: "Я не очень люблю перемены.",
+                type: "phlegmatic"
+            },
+            {
+                ky: "Бир ишти узак жасасам да, так кылып бүтөм.",
+                ru: "Если я долго занимаюсь одним делом, то делаю его тщательно и точно.",
+                type: "phlegmatic"
+            },
+            {
+                ky: "Эмоциямды сыртка чыгарбайм.",
+                ru: "Свои эмоции я не показываю наружу.",
+                type: "phlegmatic"
+            },
+            {
+                ky: "Тынч, тынчыраак жерде иштегенди жакшы көрөм.",
+                ru: "Мне нравится работать в тихом, спокойном месте.",
+                type: "phlegmatic"
+            },
+            {
+                ky: "Ичимен көп ойлонуп кетем.",
+                ru: "Я часто глубоко задумываюсь про себя.",
+                type: "melancholic"
+            },
+            {
+                ky: "Сезимталмын, майда нерсеге көңүл бурам.",
+                ru: "Я чувствительный, обращаю внимание на мелочи.",
+                type: "melancholic"
+            },
+            {
+                ky: "Жалгыз болгум келген учурлар көп.",
+                ru: "У меня часто бывает желание остаться одному.",
+                type: "melancholic"
+            },
+            {
+                ky: "Тынчсызданып калам.",
+                ru: "Я часто тревожусь (беспокоюсь).",
+                type: "melancholic"
+            },
+            {
+                ky: "Бир нерсе идеалдуу болсун деп талап кылам.",
+                ru: "Я требую, чтобы всё было идеально.",
+                type: "melancholic"
+            }
+        ];
+
+        const temperamentInfo = {
+            choleric: {
+                ky: "Холерик",
+                ru: "Холерик",
+                description: {
+                    ky: "Сиз энергиялуу, жетекчи жана активдүү адамсыз. Максатка жетүүдө табандуулуксуз, бирок кээде өтө эмоционалдуу болуп кетиш мүмкүн.",
+                    ru: "Вы энергичный, лидерский и активный человек. Вы настойчивы в достижении целей, но иногда можете быть слишком эмоциональным."
+                }
+            },
+            sanguine: {
+                ky: "Сангвиник",
+                ru: "Сангвиник",
+                description: {
+                    ky: "Сиз жагымдуу, коомчул жана оптимисттик адамсыз. Жаңы адамдар менен тез эле тил табасыз жана жашоого жагымдуу караштасыз.",
+                    ru: "Вы приятный, общительный и оптимистичный человек. Вы легко находите общий язык с новыми людьми и позитивно относитесь к жизни."
+                }
+            },
+            phlegmatic: {
+                ky: "Флегматик",
+                ru: "Флегматик",
+                description: {
+                    ky: "Сиз тынч, туруктуу жана ишенимдүү адамсыз. Өзгөрүүлөрдү жактырбайсыз, бирок ишти так жана сапаттуу аткарасыз.",
+                    ru: "Вы спокойный, стабильный и надёжный человек. Вы не любите перемены, но выполняете работу точно и качественно."
+                }
+            },
+            melancholic: {
+                ky: "Меланхолик",
+                ru: "Меланхолик",
+                description: {
+                    ky: "Сиз сезимтал, ойчул жана камкор адамсыз. Майда-чүйдөлөргө көңүл бурасыз жана тереңирээк ойлоп иштейсиз.",
+                    ru: "Вы чувствительный, задумчивый и заботливый человек. Вы обращаете внимание на детали и работаете вдумчиво."
+                }
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = {};
+        let studentInfo = {};
+
+        function startTest() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const group = document.getElementById('group').value.trim();
+            
+            if (!firstName || !lastName || !group) {
+                showError('errorWelcome');
+                return;
+            }
+
+            studentInfo = { firstName, lastName, group };
+            
+            showSlide('slide-questions');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            container.innerHTML = `
+                <div class="question">
+                    <div class="question-text">
+                        ${currentQuestion + 1}. ${q.ky}
+                        <div class="question-text-ru">${q.ru}</div>
+                    </div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer('yes')" data-answer="yes">
+                            ✓ Ооба / Да
+                        </button>
+                        <button class="option-btn" onclick="selectAnswer('no')" data-answer="no">
+                            ✗ Жок / Нет
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            updateProgress();
+        }
+
+        function selectAnswer(answer) {
+            answers[currentQuestion] = answer;
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-answer="${answer}"]`).classList.add('selected');
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                showError('errorQuestion');
+                return;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `Суроо ${currentQuestion + 1} / ${questions.length}`;
+        }
+
+        function calculateResults() {
+            showSlide('slide-loading');
+
+            setTimeout(() => {
+                const scores = {
+                    choleric: 0,
+                    sanguine: 0,
+                    phlegmatic: 0,
+                    melancholic: 0
+                };
+
+                questions.forEach((q, index) => {
+                    if (answers[index] === 'yes') {
+                        scores[q.type]++;
+                    }
+                });
+
+                const maxType = Object.keys(scores).reduce((a, b) => 
+                    scores[a] > scores[b] ? a : b
+                );
+
+                displayResults(maxType, scores);
+                showSlide('slide-result');
+            }, 2000);
+        }
+
+        function displayResults(mainType, scores) {
+            const info = temperamentInfo[mainType];
+            
+            document.getElementById('resultType').textContent = 
+                `${info.ky} / ${info.ru}`;
+            
+            document.getElementById('resultDescription').innerHTML = `
+                <strong>Кыргызча:</strong><br>${info.description.ky}<br><br>
+                <strong>Русский:</strong><br>${info.description.ru}
+            `;
+
+            const scoresHtml = Object.keys(scores).map(type => {
+                const percentage = (scores[type] / 5) * 100;
+                return `
+                    <div class="score-item">
+                        <div class="score-label">${temperamentInfo[type].ky}</div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill" style="width: ${percentage}%">
+                                ${scores[type]}/5
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('resultScores').innerHTML = scoresHtml;
+
+            window.testResults = { mainType, scores };
+            
+            // Автоматическая отправка в Telegram
+            sendToTelegram();
+        }
+
+        function sendToTelegram() {
+            const results = window.testResults;
+            const info = temperamentInfo[results.mainType];
+            
+            const message = `📊 Темперамент Тести Жыйынтыктары / Результаты теста на темперамент
+
+👤 Студент / Студент:
+Аты-жөнү / Имя: ${studentInfo.firstName} ${studentInfo.lastName}
+Тобу / Группа: ${studentInfo.group}
+
+🧠 Темперамент / Темперамент: ${info.ky} / ${info.ru}
+
+📈 Упайлар / Баллы:
+Холерик: ${results.scores.choleric}/5
+Сангвиник: ${results.scores.sanguine}/5
+Флегматик: ${results.scores.phlegmatic}/5
+Меланхолик: ${results.scores.melancholic}/5`;
+
+            // Отправка в фоновом режиме через fetch к Telegram Bot API
+            // Здесь должен быть ваш Bot Token
+            const botToken = 'YOUR_BOT_TOKEN';
+            const chatId = '@Qwereset';
+            
+            // Попытка отправки через Bot API (работает только с настроенным ботом)
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message
+                })
+            }).catch(err => {
+                // Если Bot API не настроен, просто игнорируем
+                console.log('Результаты сохранены');
+            });
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = {};
+            studentInfo = {};
+            showSlide('slide-welcome');
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('group').value = '';
+        }
+
+        function showSlide(slideId) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(slideId).classList.add('active');
+        }
+
+        function showError(errorId) {
+            const errorEl = document.getElementById(errorId);
+            errorEl.style.display = 'block';
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
